@@ -61,7 +61,18 @@ body {
 }
 .categories {
 	display: grid;
-	
+	grid-template-columns: repeat(6, 1fr);
+	padding: clamp(100px, 20px, 200px);
+	justify-content: center;
+	align-content: center;
+}
+.cat {
+	width: auto;
+	height: clamp(115px, 50vh, 230px);
+	background-color: #c6a76a;
+	margin: clamp(10px, 30px, 20px);
+	aspect-ratio: 3/4;
+	justify-items: center;
 }
 .footer {
 	position: fixed;
