@@ -61,17 +61,17 @@ body {
 }
 .categories {
 	display: grid;
-	grid-template-columns: repeat(6, 1fr);
-	padding: clamp(100px, 20px, 200px);
-	justify-content: center;
+	grid-template-columns: repeat(3, 1fr);
+	padding: var(--nav-h);
+	justify-content: space-evenly;
 	align-content: center;
 }
 .cat {
-	width: auto;
-	height: clamp(115px, 50vh, 230px);
+	width: clamp(130px, 50vw, 260px);
+	height: auto;
 	background-color: #c6a76a;
 	margin: clamp(10px, 30px, 20px);
-	aspect-ratio: 3/4;
+	aspect-ratio: 2/3;
 	justify-items: center;
 }
 .footer {
