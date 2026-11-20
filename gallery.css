@@ -3,7 +3,8 @@
 	padding: 0;
 	box-sizing: border-box;
 }
-.gallery {                                   /* use your own wrapper class if it's different */
+.gallery {
+	/* use your own wrapper class if it's different */
 	padding-top: calc(var(--nav-h) + clamp(16px, 3vw, 48px));
 }
 :root {
@@ -66,13 +67,53 @@ body {
 	justify-content: space-evenly;
 	align-content: center;
 }
-.cat {
+#cat {
 	width: clamp(130px, 50vw, 260px);
 	height: auto;
-	background-color: #c6a76a;
 	margin: clamp(10px, 30px, 20px);
 	aspect-ratio: 2/3;
-	justify-items: center;
+	display: flex;
+	justify-content: center;
+	align-items: end;
+}
+.categories a {
+	text-decoration: none;
+	text-align: center;
+	font-size: 40px;
+	color: #fff;
+}
+#cat a:hover {
+	
+}
+.wed {
+	background-image: url(./asset/wedding/h26.jpg);
+	background-size: cover;
+	background-position: right;
+}
+.por {
+	background-image: url(./asset/SW6.jpg);
+	background-size: cover;
+	background-position: center;
+}
+.mat {
+	background-image: url(./asset/SW5.jpg);
+	background-size: cover;
+	background-position: center;
+}
+.fc {
+	background-image: url(./asset/SW10.jpg);
+	background-size: cover;
+	background-position: center;
+}
+.ec {
+	background-image: url(./asset/SW8.jpg);
+	background-size: cover;
+	background-position: center;
+}
+.fs {
+	background-image: url(./asset/SW3.jpg);
+	background-size: cover;
+	background-position: center;
 }
 .footer {
 	position: fixed;

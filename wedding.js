@@ -1,165 +1,75 @@
 (() => {
-    const box = document.getElementById("lightbox");
-    const media = box.querySelector(".lb-media");
-    const capEl = box.querySelector(".lb-caption");
-    const countEl = box.querySelector(".lb-count");
-    const closeBtn = box.querySelector(".lb-close");
-    const prevBtn = box.querySelector(".lb-prev");
-    const nextBtn = box.querySelector(".lb-next");
-    const all = [...document.querySelectorAll(".lb-link")];
+    const items = [...document.querySelectorAll('.g-item')];
+    const n = items.length;
+    const lb = document.getElementById('lb');
+    const lbImg = document.getElementById('lbImg');
+    const lbCap = document.getElementById('lbCap');
+    const lbCount = document.getElementById('lbCount');
+    let current = 0;
+    let lastFocus = null;
 
-    let list = [];
-    let index = 0;
-    let opener = null;
-    let swiped = false;
+    items.forEach((btn) => {
+        const img = btn.querySelector('img');
+        const done = () => img.classList.add('loaded');
+        if (img.complete) done(); else img.addEventListener('load', done);
+    });
 
-    /* only the tiles currently on screen, so hidden (filtered) tiles are skipped */
-    const visible = () =>
-        all.filter((el) => el.offsetParent !== null);
+    const srcOf = (k) => {
+        const img = items[(k + n) % n].querySelector('img');
+        return img.dataset.full || img.currentSrc || img.src;
+    };
 
-    function show(i) {
-        index = (i + list.length) % list.length;
-        const el = list[index];
-        const url = el.getAttribute("href");
-        media.innerHTML = "";
+    lbImg.addEventListener('load', () => lbImg.classList.add('ready'));
 
-        let node;
-        if (el.dataset.type === "video") {
-            node = document.createElement("video");
-            node.controls = true;
-            node.playsInline = true;
-            node.autoplay = true;
-            node.addEventListener("loadeddata", () =>
-                node.classList.add("loaded"),
-            );
-            node.src = url;
-        } else {
-            node = document.createElement("img");
-            node.alt = (el.querySelector("img") || {}).alt || "";
-            node.addEventListener("load", () =>
-                node.classList.add("loaded"),
-            );
-            node.src = url;
-        }
-        media.appendChild(node);
+    function show(k) {
+        current = (k + n) % n;
+        const img = items[current].querySelector('img');
+        lbImg.classList.remove('ready');
+        lbImg.src = srcOf(current);
+        lbImg.alt = img.alt;
+        lbCap.textContent = img.alt;
+        lbCount.textContent = (current + 1) + ' / ' + n;
 
-        capEl.textContent = el.dataset.caption || "";
-        countEl.textContent = index + 1 + " / " + list.length;
-        prevBtn.style.display = nextBtn.style.display =
-            list.length > 1 ? "" : "none";
-
-        [index - 1, index + 1].forEach((k) => {
-            /* preload the neighbours */
-            const nb = list[(k + list.length) % list.length];
-            if (nb && nb.dataset.type !== "video")
-                new Image().src = nb.getAttribute("href");
-        });
+        [current + 1, current - 1].forEach((j) => { new Image().src = srcOf(j); });
     }
 
-    function open(el) {
-        list = visible();
-        opener = el;
-        show(list.indexOf(el));
-        box.classList.add("open");
-        box.setAttribute("aria-hidden", "false");
-        document.body.style.overflow =
-            "hidden"; /* stops the page scrolling behind */
-        closeBtn.focus();
+    function open(k) {
+        lastFocus = document.activeElement;
+        show(k);
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        lb.querySelector('.lb-close').focus();
     }
 
     function close() {
-        box.classList.remove("open");
-        box.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
-        setTimeout(() => {
-            if (!box.classList.contains("open"))
-                media.innerHTML = "";
-        }, 300);
-        if (opener) opener.focus();
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+        if (lastFocus) lastFocus.focus();
     }
 
-    all.forEach((el) =>
-        el.addEventListener("click", (e) => {
-            e.preventDefault();
-            open(el);
-        }),
-    );
-    closeBtn.addEventListener("click", close);
-    prevBtn.addEventListener("click", () => show(index - 1));
-    nextBtn.addEventListener("click", () => show(index + 1));
+    items.forEach((btn, k) => btn.addEventListener('click', () => open(k)));
 
-    /* click the dark area around the photo to close */
-    box.addEventListener("click", (e) => {
-        if (swiped) {
-            swiped = false;
-            return;
-        }
-        if (
-            e.target === box ||
-            e.target.classList.contains("lb-stage") ||
-            e.target === media
-        )
-            close();
+    lb.querySelector('.lb-close').addEventListener('click', close);
+    lb.querySelector('.lb-prev').addEventListener('click', () => show(current - 1));
+    lb.querySelector('.lb-next').addEventListener('click', () => show(current + 1));
+
+    lb.addEventListener('click', (e) => {
+        if (e.target === lb || e.target.classList.contains('lb-stage')) close();
     });
 
-    /* keyboard: arrows, Esc, and Tab stays inside the lightbox */
-    document.addEventListener("keydown", (e) => {
-        if (!box.classList.contains("open")) return;
-        if (e.key === "Escape") close();
-        if (e.key === "ArrowRight") show(index + 1);
-        if (e.key === "ArrowLeft") show(index - 1);
-
-        if (e.key === "Tab") {
-            const f = [
-                closeBtn,
-                prevBtn,
-                nextBtn,
-                ...media.querySelectorAll("video"),
-            ].filter((x) => x.offsetParent !== null);
-            const first = f[0],
-                last = f[f.length - 1];
-            if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                last.focus();
-            } else if (
-                !e.shiftKey &&
-                document.activeElement === last
-            ) {
-                e.preventDefault();
-                first.focus();
-            }
-        }
+    document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowRight') show(current + 1);
+        if (e.key === 'ArrowLeft') show(current - 1);
     });
 
-    /* swipe left or right to change photo, swipe down to close */
-    let sx = 0,
-        sy = 0,
-        tracking = false;
-    box.addEventListener("pointerdown", (e) => {
-        if (
-            e.target.closest(".lb-btn") ||
-            e.target.closest("video")
-        )
-            return;
-        tracking = true;
-        swiped = false;
-        sx = e.clientX;
-        sy = e.clientY;
-    });
-    box.addEventListener("pointerup", (e) => {
-        if (!tracking) return;
-        tracking = false;
-        const dx = e.clientX - sx,
-            dy = e.clientY - sy;
-        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
-            swiped = true;
-            show(dx < 0 ? index + 1 : index - 1);
-        } else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) {
-            swiped = true;
-            close();
-        }
-    });
-    box.addEventListener("pointercancel", () => {
-        tracking = false;
+    let startX = null;
+    lb.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+    lb.addEventListener('pointerup', (e) => {
+        if (startX === null) return;
+        const dx = e.clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 50) show(dx < 0 ? current + 1 : current - 1);
     });
 })();
