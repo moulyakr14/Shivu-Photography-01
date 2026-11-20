@@ -4,7 +4,6 @@
 	box-sizing: border-box;
 }
 .gallery {
-	/* use your own wrapper class if it's different */
 	padding-top: calc(var(--nav-h) + clamp(16px, 3vw, 48px));
 }
 :root {
@@ -62,75 +61,110 @@ body {
 }
 .categories {
 	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	padding: var(--nav-h);
-	justify-content: space-evenly;
-	align-content: center;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: clamp(14px, 3.5vw, 70px);
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: calc(var(--nav-h) + clamp(16px, 3vw, 48px)) var(--side) var(--section-y);
 }
-#cat {
-	width: clamp(130px, 50vw, 260px);
-	height: auto;
-	margin: clamp(10px, 30px, 20px);
-	aspect-ratio: 2/3;
+.cat {
+	position: relative;
+	isolation: isolate;
 	display: flex;
+	align-items: flex-end;
 	justify-content: center;
-	align-items: end;
-}
-.categories a {
+	aspect-ratio: 2 / 3;
+	border-radius: 10px;
+	overflow: hidden;
 	text-decoration: none;
-	text-align: center;
-	font-size: 40px;
-	color: #fff;
-}
-#cat a:hover {
-	
-}
-.wed {
-	background-image: url(./asset/wedding/h26.jpg);
-	background-size: cover;
-	background-position: right;
-}
-.por {
-	background-image: url(./asset/SW6.jpg);
-	background-size: cover;
-	background-position: center;
-}
-.mat {
-	background-image: url(./asset/SW5.jpg);
-	background-size: cover;
-	background-position: center;
-}
-.fc {
-	background-image: url(./asset/SW10.jpg);
-	background-size: cover;
-	background-position: center;
-}
-.ec {
-	background-image: url(./asset/SW8.jpg);
-	background-size: cover;
-	background-position: center;
-}
-.fs {
-	background-image: url(./asset/SW3.jpg);
-	background-size: cover;
-	background-position: center;
-}
-.footer {
-	position: fixed;
-	bottom: 0;
-	left: 0;
-	width: 100%;
-	height: var(--footer-h);
-	display: flex;
-	align-items: center;
-	justify-content: center;
 	background: #212121;
-	padding: 0 var(--side);
-	z-index: 100;
+	transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
-.footer p {
-	font-family: "Montserrat", sans-serif;
-	font-size: clamp(9px, 0.8vw, 12px);
-	letter-spacing: 0.1em;
+.cat::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	background-image: var(--img);
+	background-size: cover;
+	background-position: var(--pos, center);
+	transition: transform 0.8s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.cat::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent 45%);
+}
+
+.cat h3 {
+	font-family: "Cormorant Garamond", serif;
+	font-size: clamp(18px, 2.6vw, 40px);
+	font-weight: 600;
+	line-height: 1.1;
+	text-align: center;
 	color: #fff;
+	padding: 0 clamp(8px, 1.2vw, 20px) clamp(12px, 1.8vw, 26px);
+}
+
+/* thin gold line under the title, grows on hover */
+.cat h3::after {
+	content: "";
+	display: block;
+	width: 0;
+	height: 2px;
+	margin: clamp(6px, 0.7vw, 10px) auto 0;
+	background: #c6a76a;
+	transition: width 0.4s ease;
+}
+
+/* ---------- HOVER EFFECTS (mouse devices only) ---------- */
+@media (hover: hover) {
+	.cat:hover {
+		transform: translateY(-8px);
+		box-shadow: 4px 14px 26px rgba(0, 0, 0, 0.28);
+	}
+	.cat:hover::before {
+		transform: scale(1.08);
+	}
+	.cat:hover h3::after {
+		width: 40%;
+	}
+}
+
+/* same effects for keyboard users */
+.cat:focus-visible {
+	outline: 2px solid #c6a76a;
+	outline-offset: 3px;
+}
+.cat:focus-visible::before { transform: scale(1.08); }
+.cat:focus-visible h3::after { width: 40%; }
+
+/* ---------- PHOTOS ---------- */
+.wed { --img: url(./asset/wedding/h26.jpg); --pos: right; }
+.por { --img: url(./asset/SW6.jpg); }
+.mat { --img: url(./asset/SW5.jpg); }
+.fc  { --img: url(./asset/SW10.jpg); }
+.ec  { --img: url(./asset/SW8.jpg); }
+.fs  { --img: url(./asset/SW3.jpg); }
+.can { --img: url(./asset/REPLACE-candid.jpg); }
+.fam { --img: url(./asset/REPLACE-family.jpg); }
+.cel { --img: url(./asset/REPLACE-faces.jpg); }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+	.categories {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(10px, 3vw, 28px);
+		max-width: 640px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cat,
+	.cat::before,
+	.cat h3::after {
+		transition: none;
+	}
 }

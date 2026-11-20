@@ -10,7 +10,6 @@
 	--footer-h: clamp(36px, 2vw, 52px);
 }
 body {
-	background-color: #793d4b;
 	padding-bottom: var(--footer-h);
 }
 .navbar {
@@ -65,14 +64,14 @@ body {
 	font-size: clamp(28px, 4vw, 68px);
 	font-weight: 600;
 	line-height: 1.1;
-	color: #8c6d2f;
+	color: #fff;
 }
 
 .gallery-head p {
 	font-family: "Cormorant Garamond", serif;
 	font-size: clamp(15px, 1.6vw, 26px);
 	line-height: 1.4;
-	color: #212121;
+	color: #fff;
 	margin-top: clamp(4px, 0.6vw, 10px);
 }
 .masonry {
