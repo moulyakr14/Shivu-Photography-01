@@ -97,7 +97,6 @@ body {
 	z-index: -1;
 	background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent 45%);
 }
-
 .cat h3 {
 	font-family: "Cormorant Garamond", serif;
 	font-size: clamp(18px, 2.6vw, 40px);
@@ -107,8 +106,6 @@ body {
 	color: #fff;
 	padding: 0 clamp(8px, 1.2vw, 20px) clamp(12px, 1.8vw, 26px);
 }
-
-/* thin gold line under the title, grows on hover */
 .cat h3::after {
 	content: "";
 	display: block;
@@ -118,8 +115,6 @@ body {
 	background: #c6a76a;
 	transition: width 0.4s ease;
 }
-
-/* ---------- HOVER EFFECTS (mouse devices only) ---------- */
 @media (hover: hover) {
 	.cat:hover {
 		transform: translateY(-8px);
@@ -132,16 +127,12 @@ body {
 		width: 40%;
 	}
 }
-
-/* same effects for keyboard users */
 .cat:focus-visible {
 	outline: 2px solid #c6a76a;
 	outline-offset: 3px;
 }
 .cat:focus-visible::before { transform: scale(1.08); }
 .cat:focus-visible h3::after { width: 40%; }
-
-/* ---------- PHOTOS ---------- */
 .wed { --img: url(./asset/wedding/h26.jpg); --pos: right; }
 .por { --img: url(./asset/SW6.jpg); }
 .mat { --img: url(./asset/SW5.jpg); }
@@ -151,8 +142,6 @@ body {
 .can { --img: url(./asset/events/c5.jpg); }
 .fam { --img: url(./asset/family/d2.jpg); }
 .cel { --img: url(./asset/celebraties/b32.jpg); }
-
-/* ---------- RESPONSIVE ---------- */
 @media (max-width: 900px) {
 	.categories {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -160,7 +149,6 @@ body {
 		max-width: 640px;
 	}
 }
-
 @media (prefers-reduced-motion: reduce) {
 	.cat,
 	.cat::before,

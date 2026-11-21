@@ -58,7 +58,6 @@ body {
 .gallery-head {
 	padding: calc(var(--nav-h) + clamp(16px, 3vw, 48px)) var(--side) clamp(16px, 2.5vw, 36px);
 }
-
 .gallery-head h1 {
 	font-family: "Cormorant Garamond", serif;
 	font-size: clamp(28px, 4vw, 68px);
@@ -66,7 +65,6 @@ body {
 	line-height: 1.1;
 	color: #fff;
 }
-
 .gallery-head p {
 	font-family: "Cormorant Garamond", serif;
 	font-size: clamp(15px, 1.6vw, 26px);
@@ -80,12 +78,10 @@ body {
 	column-gap: var(--gap);
 	padding: 0 var(--side) var(--section-y);
 }
-
 .g-item-wrap {
 	margin: 0 0 var(--gap);
 	break-inside: avoid;
 }
-
 .g-item {
 	display: block;
 	width: 100%;
@@ -93,44 +89,37 @@ body {
 	border: 0;
 	border-radius: 8px;
 	overflow: hidden;
-	background: #eee;                  /* shows while the photo loads */
+	background: #eee;
 	cursor: zoom-in;
 }
-
 .g-item img {
 	display: block;
 	width: 100%;
-	height: auto;                      /* each photo keeps its own shape */
+	height: auto;
 	opacity: 0;
 	transition: opacity 0.6s ease, transform 0.6s ease;
 }
-
 .g-item img.loaded {
 	opacity: 1;
 }
-
 @media (hover: hover) {
 	.g-item:hover img {
 		transform: scale(1.04);
 	}
 }
-
 .g-item:focus-visible {
 	outline: 2px solid #c6a76a;
 	outline-offset: 2px;
 }
-
 @media (max-width: 600px) {
 	.masonry {
 		column-count: 2;
 	}
 }
-
-/* ---------- LIGHTBOX ---------- */
 .lb {
 	position: fixed;
 	inset: 0;
-	z-index: 200;                      /* above the navbar */
+	z-index: 200;
 	background: rgba(10, 10, 10, 0.94);
 	display: flex;
 	align-items: center;
@@ -139,12 +128,10 @@ body {
 	visibility: hidden;
 	transition: opacity 0.3s ease, visibility 0.3s ease;
 }
-
 .lb.open {
 	opacity: 1;
 	visibility: visible;
 }
-
 .lb-stage {
 	display: flex;
 	flex-direction: column;
@@ -153,23 +140,20 @@ body {
 	width: 100%;
 	height: 100%;
 	padding: clamp(56px, 8vh, 80px) clamp(8px, 6vw, 96px);
-	touch-action: pan-y;               /* horizontal swipes are used for next and previous */
+	touch-action: pan-y;
 }
-
 .lb-img {
 	max-width: 100%;
-	max-height: calc(100% - 44px);     /* leaves room for the caption */
+	max-height: calc(100% - 44px);
 	object-fit: contain;
 	border-radius: 4px;
 	opacity: 0;
 	transition: opacity 0.35s ease;
 	user-select: none;
 }
-
 .lb-img.ready {
 	opacity: 1;
 }
-
 .lb-cap {
 	margin-top: 12px;
 	min-height: 1.2em;
@@ -178,7 +162,6 @@ body {
 	font-size: clamp(14px, 1.3vw, 20px);
 	color: #fff;
 }
-
 .lb-count {
 	position: absolute;
 	top: 20px;
@@ -188,7 +171,6 @@ body {
 	letter-spacing: 0.12em;
 	color: #c6a76a;
 }
-
 .lb-btn {
 	position: absolute;
 	width: 44px;
@@ -205,21 +187,17 @@ body {
 	cursor: pointer;
 	transition: background-color 0.3s ease, border-color 0.3s ease;
 }
-
 .lb-btn:hover {
 	background: #c6a76a;
 	border-color: #c6a76a;
 }
-
 .lb-close { top: 12px; right: 14px; }
 .lb-prev  { left: clamp(6px, 2vw, 24px);  top: 50%; transform: translateY(-50%); }
 .lb-next  { right: clamp(6px, 2vw, 24px); top: 50%; transform: translateY(-50%); }
-
 @media (max-width: 600px) {
 	.lb-btn { width: 38px; height: 38px; font-size: 20px; }
 	.lb-stage { padding: 56px 8px; }
 }
-
 @media (prefers-reduced-motion: reduce) {
 	.g-item img,
 	.lb,
