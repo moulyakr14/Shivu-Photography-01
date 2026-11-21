@@ -147,10 +147,10 @@ body {
 .mat { --img: url(./asset/SW5.jpg); }
 .fc  { --img: url(./asset/SW10.jpg); }
 .ec  { --img: url(./asset/SW8.jpg); }
-.fs  { --img: url(./asset/SW3.jpg); }
-.can { --img: url(./asset/REPLACE-candid.jpg); }
-.fam { --img: url(./asset/REPLACE-family.jpg); }
-.cel { --img: url(./asset/REPLACE-faces.jpg); }
+.fs  { --img: url(./asset/celebraties/b28.jpg); }
+.can { --img: url(./asset/events/c5.jpg); }
+.fam { --img: url(./asset/family/d2.jpg); }
+.cel { --img: url(./asset/celebraties/b32.jpg); }
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 900px) {
@@ -167,4 +167,23 @@ body {
 	.cat h3::after {
 		transition: none;
 	}
+}
+.footer {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: var(--footer-h);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #212121;
+	padding: 0 var(--side);
+	z-index: 100;
+}
+.footer p {
+	font-family: "Montserrat", sans-serif;
+	font-size: clamp(9px, 0.8vw, 12px);
+	letter-spacing: 0.1em;
+	color: #fff;
 }
