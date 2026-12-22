@@ -1,386 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portraits</title>
-    <link rel="stylesheet" href="./images.css">
-    <noscript><style>.g-item img { opacity: 1; }</style></noscript>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Portraits</title>
+		<link rel="stylesheet" href="./images.css" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-</head>
-<body style="background-color: #87927A;">
-    <nav class="navbar">
-        <div class="left">
-            <img src="./asset/ShivuW.png" alt="Shivu Photography logo">
-        </div>
-        <div class="right">
-            <ul class="links">
-                <li><a href="./index.html">HOME</a></li>
-                <li><a href="./gallery.html">GALLERY</a></li>
-                <li><a href="./about.html">ABOUT</a></li>
-                <li><a href="./contact.html">CONTACT</a></li>
-            </ul>
-        </div>
-    </nav>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body
+		style="background-color: #87927a"
+		data-folder="1MxTHBQUgaPq6E7hXPkQqGYBSh6KtSfod"
+		data-alt="Portraits photograph"
+	>
+		<nav class="navbar">
+			<div class="left">
+				<img src="./asset/ShivuW.png" alt="Shivu Photography logo" />
+			</div>
+			<div class="right">
+				<ul class="links">
+					<li><a href="./index.html">HOME</a></li>
+					<li><a href="./gallery.html">GALLERY</a></li>
+					<li><a href="./about.html">ABOUT</a></li>
+					<li><a href="./contact.html">CONTACT</a></li>
+				</ul>
+			</div>
+		</nav>
 
-    <main>
-        <div class="gallery-head">
-            <h1>Portraits</h1>
-            <p>...</p>
-        </div>
+		<main>
+			<div class="gallery-head">
+				<h1>Portarits</h1>
+				<p>Merging two souls</p>
+			</div>
 
-        <div class="masonry">
-            <figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g1.jpg" width="1200" height="1600" loading="lazy" decoding="async">
-                </button>
-            </figure>
+			<div class="masonry">
+				<p class="g-status">Loading photos…</p>
+			</div>
+			<noscript
+				><p class="g-status">
+					Please turn on JavaScript to view the photos.
+				</p></noscript
+			>
+		</main>
 
-            <figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g11.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
+		<div
+			class="lb"
+			id="lb"
+			role="dialog"
+			aria-modal="true"
+			aria-label="Photo viewer"
+		>
+			<div class="lb-count" id="lbCount"></div>
+			<button class="lb-btn lb-close" aria-label="Close">×</button>
+			<button class="lb-btn lb-prev" aria-label="Previous photo">
+				‹
+			</button>
+			<button class="lb-btn lb-next" aria-label="Next photo">›</button>
+			<div class="lb-stage">
+				<img class="lb-img" id="lbImg" alt="" />
+				<p class="lb-cap" id="lbCap"></p>
+			</div>
+		</div>
 
-            <figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g21.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
+		<footer class="footer">
+			<p>© 2026 Shivu Photography 01</p>
+		</footer>
 
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g31.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g41.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g51.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g2.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g12.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g22.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g32.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g42.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g52.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g3.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g13.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g23.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g33.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g43.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g53.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g4.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g26.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g24.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g34.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g54.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g44.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g5.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g15.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g25.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g8.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g35.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g55.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g6.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g16.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g14.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g36.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g46.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g56.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g7.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-			
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g17.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g27.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g37.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g47.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g45.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-			<figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g18.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-            <figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g28.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-            <figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g38.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-            <figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g9.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-            <figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g19.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-            <figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g29.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-            <figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g39.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-            <figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g49.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-            <figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g10.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-            <figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g20.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-            <figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g30.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-            <figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g40.jpg" width="1600" height="1067" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-            <figure class="g-item-wrap">
-                <button class="g-item" aria-label="Open photo">
-                    <img src="./asset/portraits/g50.jpg" width="1200" height="1200" loading="lazy" decoding="async">
-                </button>
-            </figure>
-
-        </div>
-    </main>
-
-    <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
-        <div class="lb-count" id="lbCount"></div>
-        <button class="lb-btn lb-close" aria-label="Close">×</button>
-        <button class="lb-btn lb-prev" aria-label="Previous photo">‹</button>
-        <button class="lb-btn lb-next" aria-label="Next photo">›</button>
-        <div class="lb-stage">
-            <img class="lb-img" id="lbImg" alt="">
-            <p class="lb-cap" id="lbCap"></p>
-        </div>
-    </div>
-
-    <footer class="footer">
-		<p>© 2026 Shivu Photography 01</p>
-	</footer>
-
-    <script src="./images.js"></script>
-</body>
+		<script src="./images.js"></script>
+	</body>
 </html>
