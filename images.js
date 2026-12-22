@@ -1,9 +1,9 @@
 (() => {
-    const API_KEY = 'https://drive.google.com/drive/folders/1O-p1d2dpnwZt7qGJsPng6UOo4C9pwLrA?usp=sharing';
+    const API_KEY = 'AIzaSyBGwO5z9MVT95evQq9IrHIuNjRQ9G0agts';
     const FOLDER_ID = document.body.dataset.folder;
     const ALT = document.body.dataset.alt || 'Photograph';
-    const ORDER = 'name_natural';       /* photos follow file-name order; use 'createdTime desc' for newest first */
-    const CACHE_MINUTES = 2;            /* remembers the list briefly so repeat visits load faster */
+    const ORDER = 'name_natural';  
+    const CACHE_MINUTES = 2;      
 
     const grid = document.querySelector('.masonry');
     const lb = document.getElementById('lb');
@@ -14,7 +14,6 @@
     const say = (msg) => { grid.innerHTML = `<p class="g-status">${msg}</p>`; };
     const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-    /* two ways to ask Drive for a picture; the second is tried if the first fails */
     const urls = (id, w) => [
         `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`,
         `https://lh3.googleusercontent.com/d/${id}=w${w}`,
@@ -25,7 +24,6 @@
         return;
     }
 
-    /* ---------- get the list of photos from the Drive folder ---------- */
     async function listFiles() {
         const cacheKey = 'gallery:' + FOLDER_ID;
         try {
@@ -65,12 +63,11 @@
     function start(files) {
         if (!files.length) { say('Photos are coming soon.'); return; }
 
-        /* ---------- build the grid ---------- */
         grid.innerHTML = files.map((f, i) => {
             const m = f.imageMediaMetadata || {};
             let w = m.width || 1600;
             let h = m.height || 1067;
-            if (m.rotation === 1 || m.rotation === 3) [w, h] = [h, w];     /* phone photos stored sideways */
+            if (m.rotation === 1 || m.rotation === 3) [w, h] = [h, w];    
 
             const [src, src2] = urls(f.id, 800);
             const [full, full2] = urls(f.id, 1800);
@@ -83,7 +80,6 @@
         let current = 0;
         let lastFocus = null;
 
-        /* remove a photo that cannot load, from both the grid and the lightbox */
         const drop = (btn) => {
             btn.parentElement.remove();
             items.splice(items.indexOf(btn), 1);
@@ -95,7 +91,7 @@
             const ok = () => img.classList.add('loaded');
             img.addEventListener('load', ok);
             img.addEventListener('error', () => {
-                if (img.dataset.altSrc && !img.dataset.retried) {     /* try the second address once */
+                if (img.dataset.altSrc && !img.dataset.retried) {  
                     img.dataset.retried = '1';
                     img.src = img.dataset.altSrc;
                     return;
@@ -105,7 +101,6 @@
             if (img.complete && img.naturalWidth) ok();
         });
 
-        /* ---------- lightbox ---------- */
         const fullOf = (k) => items[(k + items.length) % items.length].querySelector('img').dataset.full;
 
         lbImg.addEventListener('load', () => lbImg.classList.add('ready'));
@@ -129,7 +124,7 @@
             lbCap.textContent = img.dataset.cap || '';
             lbCount.textContent = (current + 1) + ' / ' + n;
 
-            [current + 1, current - 1].forEach((j) => { new Image().src = fullOf(j); });   /* preload neighbours */
+            [current + 1, current - 1].forEach((j) => { new Image().src = fullOf(j); });  
         }
 
         function open(k) {
@@ -152,12 +147,10 @@
         lb.querySelector('.lb-prev').addEventListener('click', () => show(current - 1));
         lb.querySelector('.lb-next').addEventListener('click', () => show(current + 1));
 
-        /* clicking the dark area closes it */
         lb.addEventListener('click', (e) => {
             if (e.target === lb || e.target.classList.contains('lb-stage')) close();
         });
 
-        /* keyboard */
         document.addEventListener('keydown', (e) => {
             if (!lb.classList.contains('open')) return;
             if (e.key === 'Escape') close();
@@ -165,7 +158,6 @@
             if (e.key === 'ArrowLeft') show(current - 1);
         });
 
-        /* swipe on phones */
         let startX = null;
         lb.addEventListener('pointerdown', (e) => { startX = e.clientX; });
         lb.addEventListener('pointerup', (e) => {

@@ -15,7 +15,6 @@ body {
 	padding-bottom: var(--footer-h);
 }
 
-/* ---------- NAVBAR ---------- */
 .navbar {
 	position: fixed;
 	top: 0;
@@ -64,7 +63,6 @@ body {
 	box-shadow: 0px 0px 200px #fff;
 }
 
-/* ---------- HEADING ---------- */
 .gallery-head {
 	padding: calc(var(--nav-h) + clamp(16px, 3vw, 48px)) var(--side) clamp(16px, 2.5vw, 36px);
 }
@@ -85,7 +83,6 @@ body {
 	margin-top: clamp(4px, 0.6vw, 10px);
 }
 
-/* ---------- MASONRY: 4 columns, 2 on phones ---------- */
 .masonry {
 	--gap: clamp(8px, 1.2vw, 18px);
 	column-count: 4;
@@ -93,7 +90,6 @@ body {
 	padding: 0 var(--side) var(--section-y);
 }
 
-/* "Loading", "Photos are coming soon" and error messages */
 .g-status {
 	column-span: all;
 	padding: clamp(24px, 4vw, 60px) 0;
@@ -115,7 +111,7 @@ body {
 	border: 0;
 	border-radius: 8px;
 	overflow: hidden;
-	background: rgba(255, 255, 255, 0.1);   /* soft placeholder while a photo loads */
+	background: rgba(255, 255, 255, 0.1); 
 	cursor: zoom-in;
 }
 
@@ -148,7 +144,6 @@ body {
 	}
 }
 
-/* ---------- LIGHTBOX ---------- */
 .lb {
 	position: fixed;
 	inset: 0;
@@ -247,7 +242,6 @@ body {
 	.lb-img { transition: none; }
 }
 
-/* ---------- FOOTER ---------- */
 .footer {
 	position: fixed;
 	bottom: 0;
