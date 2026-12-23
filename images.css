@@ -367,3 +367,69 @@ body {
 :root:not([data-theme="light"]) body {
 	background-color: var(--cat, #111111);
 }
+/* light mode: category-colored navbar with ivory text */
+:root[data-theme="light"] .subnav {
+	background: var(--cat);
+}
+
+:root[data-theme="light"] .subnav .subnav-tab,
+:root[data-theme="light"] .subnav .subnav-back,
+:root[data-theme="light"] .subnav .theme-toggle {
+	color: #f5f0e8;
+}
+
+:root[data-theme="light"] .subnav .subnav-tab:hover,
+:root[data-theme="light"] .subnav .subnav-tab.active,
+:root[data-theme="light"] .subnav .subnav-tab:focus-visible,
+:root[data-theme="light"] .subnav .subnav-back:hover,
+:root[data-theme="light"] .subnav .subnav-back:focus-visible {
+	text-decoration-color: #f5f0e8;
+}
+
+:root[data-theme="light"] .subnav .theme-toggle:hover,
+:root[data-theme="light"] .subnav .theme-toggle:focus-visible {
+	border-color: #f5f0e8;
+	outline-color: #f5f0e8;
+}
+/* light mode: category-colored heading with ivory text */
+:root[data-theme="light"] .gallery-head {
+	background: var(--cat);
+	color: #f5f0e8;
+}
+
+:root[data-theme="light"] .gallery-head h1 {
+	color: #f5f0e8;
+}
+/* light mode: ivory gallery area */
+:root[data-theme="light"] body {
+	background-color: #f5f0e8;
+}
+
+/* light mode: category-colored footer with ivory text */
+:root[data-theme="light"] .footer {
+	background: var(--cat);
+}
+
+:root[data-theme="light"] .footer p {
+	color: #f5f0e8;
+}
+/* dark mode: ivory footer with category-colored text */
+:root:not([data-theme="light"]) .footer {
+	background: #f5f0e8;
+}
+
+:root:not([data-theme="light"]) .footer p {
+	color: var(--cat);
+}
+/* no line under the navbar */
+.subnav {
+	border-bottom: 0;
+}
+/* line between the heading and the subcategories */
+.subnav {
+	border-top: 0.5px solid var(--cat);      /* dark mode */
+}
+
+:root[data-theme="light"] .subnav {
+	border-top-color: #f5f0e8;             /* light mode */
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Candid</title>
+		<script>
+			try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark"; } catch {}
+		</script>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="./images.css?v=6" />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body
+		style="--cat: #a34d20"
+		data-folder="1FhuLuCTsRuA3muJRnmCaXyQx-Y-ks6aQ"
+		data-alt="Wedding photograph"
+	>
+		<header class="gallery-head">
+			<h1>Naturally Yours</h1>
+			<p class="cat-words">Honest photographs that celebrate life as it happens, naturally and effortlessly.</p>
+		</header>
+
+		<nav class="subnav" aria-label="Wedding categories" data-tabs="Engagement|Wedding|Pre - wedding"></nav>
+
+		<main>
+			<div class="masonry">
+				<p class="g-status">Loading photos…</p>
+			</div>
+			<noscript>
+				<p class="g-status">
+					Please turn on JavaScript to view the photos.
+				</p>
+			</noscript>
+		</main>
+
+		<div
+			class="lb"
+			id="lb"
+			role="dialog"
+			aria-modal="true"
+			aria-label="Photo viewer"
+		>
+			<div class="lb-count" id="lbCount"></div>
+			<button class="lb-btn lb-close" aria-label="Close">×</button>
+			<button class="lb-btn lb-prev" aria-label="Previous photo">
+				‹
+			</button>
+			<button class="lb-btn lb-next" aria-label="Next photo">›</button>
+			<div class="lb-stage">
+				<img class="lb-img" id="lbImg" alt="" />
+				<p class="lb-cap" id="lbCap"></p>
+			</div>
+		</div>
+
+		<footer class="footer">
+			<p>© 2026 Shivu Photography 01</p>
+		</footer>
+
+		<script src="./images.js?v=5"></script>
+	</body>
+</html>
