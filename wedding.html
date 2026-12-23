@@ -2,9 +2,12 @@
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Wedding</title>
-		<link rel="stylesheet" href="./images.css" />
+		<script>
+			try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark"; } catch {}
+		</script>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="./images.css?v=6" />
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,38 +17,26 @@
 		/>
 	</head>
 	<body
-		style="background-color: #793d4b"
+		style="--cat: #762c42"
 		data-folder="1O-p1d2dpnwZt7qGJsPng6UOo4C9pwLrA"
 		data-alt="Wedding photograph"
 	>
-		<nav class="navbar">
-			<div class="left">
-				<img src="./asset/ShivuW.png" alt="Shivu Photography logo" />
-			</div>
-			<div class="right">
-				<ul class="links">
-					<li><a href="./index.html">HOME</a></li>
-					<li><a href="./gallery.html">GALLERY</a></li>
-					<li><a href="./about.html">ABOUT</a></li>
-					<li><a href="./contact.html">CONTACT</a></li>
-				</ul>
-			</div>
-		</nav>
+		<header class="gallery-head">
+			<h1>Wedding</h1>
+			<p class="cat-words"></p>
+		</header>
+
+		<nav class="subnav" aria-label="Wedding categories" data-tabs="Engagement|Wedding|Pre - wedding"></nav>
 
 		<main>
-			<div class="gallery-head">
-				<h1>Wedding</h1>
-				<p>Merging two souls</p>
-			</div>
-
 			<div class="masonry">
 				<p class="g-status">Loading photos…</p>
 			</div>
-			<noscript
-				><p class="g-status">
+			<noscript>
+				<p class="g-status">
 					Please turn on JavaScript to view the photos.
-				</p></noscript
-			>
+				</p>
+			</noscript>
 		</main>
 
 		<div
@@ -71,6 +62,6 @@
 			<p>© 2026 Shivu Photography 01</p>
 		</footer>
 
-		<script src="./images.js"></script>
+		<script src="./images.js?v=5"></script>
 	</body>
 </html>

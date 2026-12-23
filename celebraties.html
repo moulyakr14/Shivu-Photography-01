@@ -2,9 +2,12 @@
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Faces you may know</title>
-		<link rel="stylesheet" href="./images.css" />
+		<script>
+			try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark"; } catch {}
+		</script>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="./images.css?v=6" />
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,39 +16,23 @@
 			rel="stylesheet"
 		/>
 	</head>
-	<body
-		style="background-color: #a66f57"
-		data-folder="1nHCtP74RG-6xhvnKb1nBiCHzL-ZQMX6e"
-		data-alt="Celebraty photograph"
-	>
-		<nav class="navbar">
-			<div class="left">
-				<img src="./asset/ShivuW.png" alt="Shivu Photography logo" />
-			</div>
-			<div class="right">
-				<ul class="links">
-					<li><a href="./index.html">HOME</a></li>
-					<li><a href="./gallery.html">GALLERY</a></li>
-					<li><a href="./about.html">ABOUT</a></li>
-					<li><a href="./contact.html">CONTACT</a></li>
-				</ul>
-			</div>
-		</nav>
+	<body style="--cat: #155568" data-folder="1nHCtP74RG-6xhvnKb1nBiCHzL-ZQMX6e" data-alt="Celebrity photograph">
+		<header class="gallery-head">
+			<h1>Faces you may know</h1>
+			<p class="cat-words"></p>
+		</header>
+
+		<nav class="subnav" aria-label="Celebrity categories" data-tabs=""></nav>
 
 		<main>
-			<div class="gallery-head">
-				<h1>Faces you may know</h1>
-				<p>Merging two souls</p>
-			</div>
-
 			<div class="masonry">
 				<p class="g-status">Loading photos…</p>
 			</div>
-			<noscript
-				><p class="g-status">
+			<noscript>
+				<p class="g-status">
 					Please turn on JavaScript to view the photos.
-				</p></noscript
-			>
+				</p>
+			</noscript>
 		</main>
 
 		<div
@@ -71,6 +58,6 @@
 			<p>© 2026 Shivu Photography 01</p>
 		</footer>
 
-		<script src="./images.js"></script>
+		<script src="./images.js?v=5"></script>
 	</body>
 </html>

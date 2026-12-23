@@ -40,7 +40,6 @@ body {
 	color: var(--bg);
 }
 
-/* smooth colour change, only for the moment the button is pressed */
 html.theme-anim *,
 html.theme-anim *::before,
 html.theme-anim *::after {
@@ -50,7 +49,6 @@ html.theme-anim *::after {
 		border-color 0.35s ease !important;
 }
 
-/* ---------- NAVIGATION BAR ---------- */
 .navbar {
 	background-color: var(--bg);
 	border-bottom: 1px solid var(--accent-line);
@@ -76,13 +74,11 @@ html.theme-anim *::after {
 	color: var(--accent);
 }
 
-/* the logo files are white; in light mode they are flipped to black */
 :root[data-theme="light"] .left img,
 :root[data-theme="light"] .logo img {
 	filter: invert(1);
 }
 
-/* ---------- THEME TOGGLE BUTTON ---------- */
 .theme-toggle {
 	display: inline-flex;
 	align-items: center;
@@ -118,7 +114,7 @@ html.theme-anim *::after {
 
 :root[data-theme="dark"] .icon-moon,
 :root[data-theme="light"] .icon-sun {
-	display: none; /* dark mode shows the sun (tap to go light), light mode shows the moon */
+	display: none; 
 }
 
 @media (max-width: 420px) {
@@ -131,7 +127,6 @@ html.theme-anim *::after {
 	}
 }
 
-/* ---------- FOOTER ---------- */
 .footer {
 	background: var(--bg);
 	border-top: 1px solid var(--accent-line);
@@ -141,7 +136,6 @@ html.theme-anim *::after {
 	color: var(--muted);
 }
 
-/* ---------- BUTTONS (home, about) ---------- */
 .gallery-btn,
 .contact-btn {
 	color: var(--text);
@@ -154,7 +148,6 @@ html.theme-anim *::after {
 	color: var(--bg);
 }
 
-/* ---------- HOME ---------- */
 .capture {
 	color: var(--accent);
 }
@@ -177,7 +170,6 @@ html.theme-anim *::after {
 	outline-offset: 6px;
 }
 
-/* ---------- ABOUT ---------- */
 .head,
 .name h2 {
 	color: var(--text);
@@ -225,7 +217,6 @@ html.theme-anim *::after {
 	}
 }
 
-/* ---------- CONTACT ---------- */
 .contact-head h1 {
 	color: var(--text);
 }
@@ -268,16 +259,15 @@ html.theme-anim *::after {
 }
 
 :root[data-theme="dark"] .map iframe {
-	filter: invert(92%) hue-rotate(180deg) grayscale(0.35); /* dark map; delete this rule if you prefer Google's normal map */
+	filter: invert(92%) hue-rotate(180deg) grayscale(0.35); 
 }
 
-/* ---------- GALLERY (category cards) ---------- */
 .cat {
 	background: var(--fill);
 }
 
 .cat h3 {
-	color: #f5f0e8; /* fixed: it always sits on a photo, in both modes */
+	color: #f5f0e8; 
 }
 
 .cat h3::after {
@@ -295,7 +285,6 @@ html.theme-anim *::after {
 	outline-color: var(--accent);
 }
 
-/* ---------- PHOTO PAGES (wedding, portraits, ...) ---------- */
 .gallery-head h1 {
 	color: var(--text);
 }
@@ -309,7 +298,6 @@ html.theme-anim *::after {
 	background: var(--fill);
 }
 
-/* ---------- LIGHTBOX (dark in both modes, like a photo viewer) ---------- */
 .lb {
 	background: rgba(17, 17, 17, 0.96);
 }

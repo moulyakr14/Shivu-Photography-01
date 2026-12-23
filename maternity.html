@@ -2,9 +2,12 @@
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
+		<title>Maternity &amp; Baby</title>
+		<script>
+			try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark"; } catch {}
+		</script>
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Portraits</title>
-		<link rel="stylesheet" href="./images.css" />
+		<link rel="stylesheet" href="./images.css?v=6" />
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,39 +16,23 @@
 			rel="stylesheet"
 		/>
 	</head>
-	<body
-		style="background-color: #c5a987"
-		data-folder="1c6FuyOq64yY2WrVpWSgdqyIt77VtR34g"
-		data-alt="Maternity & Baby photograph"
-	>
-		<nav class="navbar">
-			<div class="left">
-				<img src="./asset/ShivuW.png" alt="Shivu Photography logo" />
-			</div>
-			<div class="right">
-				<ul class="links">
-					<li><a href="./index.html">HOME</a></li>
-					<li><a href="./gallery.html">GALLERY</a></li>
-					<li><a href="./about.html">ABOUT</a></li>
-					<li><a href="./contact.html">CONTACT</a></li>
-				</ul>
-			</div>
-		</nav>
+	<body style="--cat: #70405f" data-folder="1c6FuyOq64yY2WrVpWSgdqyIt77VtR34g" data-alt="Maternity and baby photograph">
+		<header class="gallery-head">
+			<h1>Maternity &amp; Baby</h1>
+			<p class="cat-words"></p>
+		</header>
+
+		<nav class="subnav" aria-label="Maternity and baby categories" data-tabs="Baby Shower|Maternity|Baby"></nav>
 
 		<main>
-			<div class="gallery-head">
-				<h1>Portarits</h1>
-				<p>Merging two souls</p>
-			</div>
-
 			<div class="masonry">
 				<p class="g-status">Loading photos…</p>
 			</div>
-			<noscript
-				><p class="g-status">
+			<noscript>
+				<p class="g-status">
 					Please turn on JavaScript to view the photos.
-				</p></noscript
-			>
+				</p>
+			</noscript>
 		</main>
 
 		<div
@@ -71,6 +58,6 @@
 			<p>© 2026 Shivu Photography 01</p>
 		</footer>
 
-		<script src="./images.js"></script>
+		<script src="./images.js?v=5"></script>
 	</body>
 </html>
