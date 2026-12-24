@@ -1,9 +1,9 @@
 (() => {
 	const root = document.documentElement;
 	const KEY = 'shivu-theme';
-	const DEFAULT = 'system';                          /* 'system' follows the device; use 'dark' to always start dark */
+	const DEFAULT = 'system';                      
 	const media = window.matchMedia('(prefers-color-scheme: light)');
-	const BAR = { dark: '#111111', light: '#F5F0E8' };  /* colour of the phone's browser bar */
+	const BAR = { dark: '#111111', light: '#F5F0E8' }; 
 
 	const SUN = '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 	const MOON = '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
@@ -26,7 +26,7 @@
 		if (btn) btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
 	}
 
-	apply(pick());                                     /* runs before the page is drawn, so there is no flash */
+	apply(pick());                             
 
 	document.addEventListener('DOMContentLoaded', () => {
 		const host = document.querySelector('.navbar .right') || document.querySelector('.navbar');
@@ -50,6 +50,5 @@
 		apply(root.dataset.theme);
 	});
 
-	/* if the visitor never pressed the button, follow the device when it changes */
 	media.addEventListener('change', () => { if (!saved() && DEFAULT === 'system') apply(pick()); });
 })();

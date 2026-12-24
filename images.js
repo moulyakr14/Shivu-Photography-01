@@ -13,16 +13,14 @@
 
     const say = (msg) => { grid.innerHTML = `<p class="g-status">${msg}</p>`; };
     const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '');   /* "Pre - wedding" and "Pre-wedding" match */
+    const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ''); 
     const urls = (id, w) => [
         `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`,
         `https://lh3.googleusercontent.com/d/${id}=w${w}`,
     ];
 
-    /* the words slot disappears when it is empty */
     document.querySelectorAll('.cat-words').forEach((p) => { p.hidden = !p.textContent.trim(); });
 
-    /* ---------- build the category bar from data-tabs ---------- */
     const nav = document.querySelector('.subnav');
     if (nav) {
         const labels = (nav.dataset.tabs || '').split('|').map((s) => s.trim()).filter(Boolean);
@@ -32,29 +30,9 @@
                 `<button type="button" class="subnav-tab${i ? '' : ' active'}" aria-pressed="${i === 0}"${i ? '' : ' data-sub="all"'}>${esc(l)}</button>`
             ).join('') +
             '</div><div class="subnav-tools">' +
-            '<a class="subnav-back" href="./gallery.html">← <span class="sb-long">Go to </span>gallery</a>' +
-            '<button type="button" class="theme-toggle"></button></div>';
+            '<a class="subnav-back" href="./gallery.html">← <span class="sb-long">Go to </span>gallery</a></div>';
     }
 
-    /* ---------- dark / light mode ---------- */
-    const toggle = document.querySelector('.theme-toggle');
-    if (toggle) {
-        const root = document.documentElement;
-        const icon = (shape) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg>`;
-        const sun = icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>');
-        const moon = icon('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>');
-        const paint = () => {
-            const light = root.dataset.theme === 'light';
-            toggle.innerHTML = light ? moon : sun;
-            toggle.setAttribute('aria-label', `Switch to ${light ? 'dark' : 'light'} mode`);
-        };
-        toggle.addEventListener('click', () => {
-            root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-            try { localStorage.setItem('theme', root.dataset.theme); } catch { }
-            paint();
-        });
-        paint();
-    }
     const tabs = [...document.querySelectorAll('.subnav-tab')];
 
     if (!FOLDER_ID || API_KEY.startsWith('YOUR')) {
@@ -62,7 +40,6 @@
         return;
     }
 
-    /* ---------- get the photos from Drive ---------- */
     async function list(q, fields) {
         let out = [];
         let token = '';
@@ -90,7 +67,7 @@
             'id,name'
         );
 
-        const places = [{ id: FOLDER_ID }, ...folders];       /* the main folder plus each subfolder */
+        const places = [{ id: FOLDER_ID }, ...folders];    
         const groups = await Promise.all(places.map((pl) =>
             list(
                 `'${pl.id}' in parents and mimeType contains 'image/' and trashed = false`,
@@ -108,7 +85,6 @@
         return data;
     }
 
-    /* ---------- state ---------- */
     let data = null;
     let items = [];
     let current = 0;
@@ -122,7 +98,6 @@
         return sub ? data.files.filter((f) => f.folder === sub.id) : [];
     }
 
-    /* ---------- MASONRY GRID ---------- */
     function render(photos) {
         if (!photos.length) { items = []; say('Photos are coming soon.'); return; }
 
@@ -143,7 +118,7 @@
 
         const drop = (btn) => {
             const i = items.indexOf(btn);
-            if (mine !== items || i < 0) return;              /* ignore photos from a tab that was already replaced */
+            if (mine !== items || i < 0) return;       
             btn.parentElement.remove();
             items.splice(i, 1);
             if (!items.length) say('The photos could not load. Please try again later.');
@@ -162,31 +137,29 @@
                 drop(btn);
             });
             if (img.complete && img.naturalWidth) ok();
-            btn.addEventListener('click', () => open(items.indexOf(btn)));   /* click a photo = open the lightbox */
+            btn.addEventListener('click', () => open(items.indexOf(btn)));  
         });
     }
 
-    /* ---------- tabs ---------- */
     function select(tab) {
         tabs.forEach((t) => {
             const on = t === tab;
             t.classList.toggle('active', on);
             t.setAttribute('aria-pressed', on);
         });
-        history.replaceState(null, '', '#' + keyOf(tab));     /* remembers the tab after a refresh */
+        history.replaceState(null, '', '#' + keyOf(tab));   
         render(filesFor(keyOf(tab)));
     }
 
     tabs.forEach((t) => t.addEventListener('click', () => {
         if (!data) return;
         select(t);
-        t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });   /* keeps the pressed tab in view on phones */
-        if (nav && nav.getBoundingClientRect().top <= 1) {                              /* bar is stuck: bring the new photos to the top */
+        t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); 
+        if (nav && nav.getBoundingClientRect().top <= 1) {             
             window.scrollTo({ top: grid.getBoundingClientRect().top + window.scrollY - nav.offsetHeight, behavior: 'smooth' });
         }
     }));
 
-    /* ---------- LIGHTBOX ---------- */
     const fullOf = (k) => items[(k + items.length) % items.length].querySelector('img').dataset.full;
 
     lbImg.addEventListener('load', () => lbImg.classList.add('ready'));
@@ -209,7 +182,7 @@
         lbImg.alt = img.alt;
         lbCap.textContent = img.dataset.cap || '';
         lbCount.textContent = (current + 1) + ' / ' + n;
-        [current + 1, current - 1].forEach((j) => { new Image().src = fullOf(j); });   /* preload neighbours */
+        [current + 1, current - 1].forEach((j) => { new Image().src = fullOf(j); }); 
     }
 
     function open(k) {
@@ -250,7 +223,6 @@
         if (Math.abs(dx) > 50) show(dx < 0 ? current + 1 : current - 1);
     });
 
-    /* ---------- start ---------- */
     load()
         .then((d) => {
             data = d;
