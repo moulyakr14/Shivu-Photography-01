@@ -13,14 +13,16 @@
 
     const say = (msg) => { grid.innerHTML = `<p class="g-status">${msg}</p>`; };
     const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ''); 
+    const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '');   /* "Pre - wedding" and "Pre-wedding" match */
     const urls = (id, w) => [
         `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`,
         `https://lh3.googleusercontent.com/d/${id}=w${w}`,
     ];
 
+    /* the words slot disappears when it is empty */
     document.querySelectorAll('.cat-words').forEach((p) => { p.hidden = !p.textContent.trim(); });
 
+    /* ---------- build the category bar from data-tabs ---------- */
     const nav = document.querySelector('.subnav');
     if (nav) {
         const labels = (nav.dataset.tabs || '').split('|').map((s) => s.trim()).filter(Boolean);
@@ -40,6 +42,7 @@
         return;
     }
 
+    /* ---------- get the photos from Drive ---------- */
     async function list(q, fields) {
         let out = [];
         let token = '';
@@ -67,7 +70,7 @@
             'id,name'
         );
 
-        const places = [{ id: FOLDER_ID }, ...folders];    
+        const places = [{ id: FOLDER_ID }, ...folders];       /* the main folder plus each subfolder */
         const groups = await Promise.all(places.map((pl) =>
             list(
                 `'${pl.id}' in parents and mimeType contains 'image/' and trashed = false`,
@@ -85,6 +88,7 @@
         return data;
     }
 
+    /* ---------- state ---------- */
     let data = null;
     let items = [];
     let current = 0;
@@ -98,8 +102,24 @@
         return sub ? data.files.filter((f) => f.folder === sub.id) : [];
     }
 
+    /* ---------- videos: shown only under their own tab ---------- */
+    function addVideos() {
+        const source = document.getElementById('videos');
+        if (!source) return false;
+        const key = location.hash.slice(1) || 'all';
+        const chosen = [...source.content.querySelectorAll('iframe')]
+            .filter((v) => slug(v.dataset.tab || '') === key);
+        if (!chosen.length) return false;
+        const box = document.createElement('div');
+        box.className = 'videos';
+        box.append(...chosen.map((v) => v.cloneNode()));
+        grid.prepend(box);
+        return true;
+    }
+
+    /* ---------- MASONRY GRID ---------- */
     function render(photos) {
-        if (!photos.length) { items = []; say('Photos are coming soon.'); return; }
+        if (!photos.length) { items = []; grid.innerHTML = ''; if (!addVideos()) say('Photos are coming soon.'); return; }
 
         grid.innerHTML = photos.map((f, i) => {
             const m = f.imageMediaMetadata || {};
@@ -114,11 +134,13 @@
             return `<figure class="g-item-wrap"><button class="g-item" aria-label="Open photo ${i + 1}"><img src="${src}" data-alt-src="${src2}" data-full="${full}" data-full2="${full2}" data-cap="${text}" width="${w}" height="${h}" alt="${text || esc(ALT)}" loading="lazy" decoding="async"></button></figure>`;
         }).join('');
 
+        addVideos();
+
         const mine = (items = [...grid.querySelectorAll('.g-item')]);
 
         const drop = (btn) => {
             const i = items.indexOf(btn);
-            if (mine !== items || i < 0) return;       
+            if (mine !== items || i < 0) return;              /* ignore photos from a tab that was already replaced */
             btn.parentElement.remove();
             items.splice(i, 1);
             if (!items.length) say('The photos could not load. Please try again later.');
@@ -137,29 +159,31 @@
                 drop(btn);
             });
             if (img.complete && img.naturalWidth) ok();
-            btn.addEventListener('click', () => open(items.indexOf(btn)));  
+            btn.addEventListener('click', () => open(items.indexOf(btn)));   /* click a photo = open the lightbox */
         });
     }
 
+    /* ---------- tabs ---------- */
     function select(tab) {
         tabs.forEach((t) => {
             const on = t === tab;
             t.classList.toggle('active', on);
             t.setAttribute('aria-pressed', on);
         });
-        history.replaceState(null, '', '#' + keyOf(tab));   
+        history.replaceState(null, '', '#' + keyOf(tab));     /* remembers the tab after a refresh */
         render(filesFor(keyOf(tab)));
     }
 
     tabs.forEach((t) => t.addEventListener('click', () => {
         if (!data) return;
         select(t);
-        t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); 
-        if (nav && nav.getBoundingClientRect().top <= 1) {             
+        t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });   /* keeps the pressed tab in view on phones */
+        if (nav && nav.getBoundingClientRect().top <= 1) {                              /* bar is stuck: bring the new photos to the top */
             window.scrollTo({ top: grid.getBoundingClientRect().top + window.scrollY - nav.offsetHeight, behavior: 'smooth' });
         }
     }));
 
+    /* ---------- LIGHTBOX ---------- */
     const fullOf = (k) => items[(k + items.length) % items.length].querySelector('img').dataset.full;
 
     lbImg.addEventListener('load', () => lbImg.classList.add('ready'));
@@ -182,7 +206,7 @@
         lbImg.alt = img.alt;
         lbCap.textContent = img.dataset.cap || '';
         lbCount.textContent = (current + 1) + ' / ' + n;
-        [current + 1, current - 1].forEach((j) => { new Image().src = fullOf(j); }); 
+        [current + 1, current - 1].forEach((j) => { new Image().src = fullOf(j); });   /* preload neighbours */
     }
 
     function open(k) {
@@ -223,6 +247,7 @@
         if (Math.abs(dx) > 50) show(dx < 0 ? current + 1 : current - 1);
     });
 
+    /* ---------- start ---------- */
     load()
         .then((d) => {
             data = d;

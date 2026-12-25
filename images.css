@@ -322,3 +322,38 @@ body {
 		transition: none;
 	}
 }
+
+/* videos: two in a row, centred (one in a row on phones) */
+.videos {
+	column-span: all;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	justify-items: center;
+	gap: var(--gap);
+	max-width: 1000px;
+	margin: 0 auto var(--gap);
+}
+.videos iframe {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	border: 0;
+	border-radius: 8px;
+}
+/* a single video left on the last row sits in the middle */
+.videos iframe:last-child:nth-child(odd) {
+	grid-column: 1 / -1;
+	width: calc((100% - var(--gap)) / 2);
+}
+.videos iframe.reel {
+	max-width: 300px;
+	aspect-ratio: 9 / 16;
+}
+
+@media (max-width: 600px) {
+	.videos {
+		grid-template-columns: 1fr;
+	}
+	.videos iframe:last-child:nth-child(odd) {
+		width: 100%;
+	}
+}

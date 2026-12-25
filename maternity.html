@@ -4,7 +4,7 @@
 		<meta charset="UTF-8" />
 		<title>Maternity &amp; Baby</title>
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="stylesheet" href="./images.css?v=7" />
+		<link rel="stylesheet" href="./images.css?v=8" />
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,8 +29,18 @@
 		<nav
 			class="subnav"
 			aria-label="Maternity and baby categories"
-			data-tabs="Baby Shower|Maternity|Baby"
+			data-tabs="Baby Shower|Maternity|Baby|Films"
 		></nav>
+
+		<template id="videos">
+			<iframe
+				data-tab="Films"
+				src="https://www.youtube.com/embed/MEHJB1eyRgU?si=JwSs1Bszn2IYg6z4"
+				title="Maternity and baby film"
+				allow="encrypted-media; picture-in-picture; fullscreen"
+				loading="lazy"
+			></iframe>
+		</template>
 
 		<main>
 			<div class="masonry">
