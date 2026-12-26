@@ -133,15 +133,15 @@ body {
 }
 .cat:focus-visible::before { transform: scale(1.08); }
 .cat:focus-visible h3::after { width: 40%; }
-.wed { --img: url(./asset/wedding/h26.jpg); --pos: right; }
-.por { --img: url(./asset/SW6.jpg); }
-.mat { --img: url(./asset/SW5.jpg); }
-.fc  { --img: url(./asset/SW10.jpg); }
-.ec  { --img: url(./asset/SW8.jpg); }
-.fs  { --img: url(./asset/celebraties/b28.jpg); }
-.can { --img: url(./asset/events/c5.jpg); }
-.fam { --img: url(./asset/family/d2.jpg); }
-.cel { --img: url(./asset/celebraties/b32.jpg); }
+.wed { --img: url(); }
+.por { --img: url(); }
+.mat { --img: url(); }
+.fc  { --img: url(); }
+.ec  { --img: url(); }
+.fs  { --img: url(); }
+.can { --img: url(); }
+.fam { --img: url(); }
+.cel { --img: url(); }
 @media (max-width: 900px) {
 	.categories {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
