@@ -65,14 +65,12 @@ body {
 	font-size: clamp(28px, 4vw, 64px);
 	font-weight: 600;
 	line-height: 1.1;
-	color: #8c6d2f;
 	max-width: 22ch;
 }
 .contact-head p {
 	font-family: "Cormorant Garamond", serif;
 	font-size: clamp(16px, 1.6vw, 26px);
 	line-height: 1.5;
-	color: #212121;
 	margin-top: clamp(8px, 1.2vw, 20px);
 	max-width: 60ch;
 }
@@ -90,17 +88,10 @@ body {
 	font-weight: 500;
 	letter-spacing: 0.12em;
 	text-decoration: none;
-	color: #fff;
-	background: #212121;
-	border: 1px solid #212121;
 	padding: clamp(10px, 1vw, 16px) clamp(18px, 2vw, 34px);
 	transition:
 		background-color 0.3s ease,
 		border-color 0.3s ease;
-}
-.wa-btn:hover {
-	background: #8c6d2f;
-	border-color: #8c6d2f;
 }
 .detail-list {
 	list-style: none;
@@ -169,4 +160,75 @@ body {
 	font-size: clamp(9px, 0.8vw, 12px);
 	letter-spacing: 0.1em;
 	color: #fff;
+}
+.menu-btn {
+	display: none;
+}
+@media (orientation: portrait) {
+	.menu-btn {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 5px;
+		width: 36px;
+		height: 36px;
+		padding: 6px;
+		background: none;
+		border: 0;
+		color: var(--text);
+		cursor: pointer;
+	}
+	.menu-btn span {
+		height: 2px;
+		background: currentColor;
+		transition: transform 0.3s ease, opacity 0.3s ease;
+	}
+	.menu-open .menu-btn span:nth-child(1) {
+		transform: translateY(7px) rotate(45deg);
+	}
+	.menu-open .menu-btn span:nth-child(2) {
+		opacity: 0;
+	}
+	.menu-open .menu-btn span:nth-child(3) {
+		transform: translateY(-7px) rotate(-45deg);
+	}
+	.navbar .links {
+		display: none;
+		position: fixed;
+		top: var(--nav-h);
+		bottom: var(--footer-h);
+		left: 0;
+		right: 0;
+		flex-direction: column;
+		justify-content: center;
+		gap: 24px;
+		overflow-y: auto;
+		background: var(--bg);
+		font-family: "Lato", sans-serif;
+		font-weight: 400;
+		text-transform: uppercase;
+	}
+	.navbar.menu-open .links {
+		display: flex;
+	}
+	.navbar .links li a {
+		font-size: 20px;
+		letter-spacing: 0.15em;
+	}
+	.navbar .theme-toggle {
+		position: static;
+		width: 30px;
+		height: 30px;
+		border: 0;
+		background: none;
+		color: #b69a65;
+	}
+	.navbar .theme-toggle svg {
+		width: 70%;
+		height: 70%;
+	}
+	html.menu-lock,
+	html.menu-lock body {
+		overflow: hidden;
+	}
 }

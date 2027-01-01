@@ -175,3 +175,74 @@ body {
 	letter-spacing: 0.1em;
 	color: #fff;
 }
+.menu-btn {
+	display: none;
+}
+@media (orientation: portrait) {
+	.menu-btn {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 5px;
+		width: 36px;
+		height: 36px;
+		padding: 6px;
+		background: none;
+		border: 0;
+		color: var(--text);
+		cursor: pointer;
+	}
+	.menu-btn span {
+		height: 2px;
+		background: currentColor;
+		transition: transform 0.3s ease, opacity 0.3s ease;
+	}
+	.menu-open .menu-btn span:nth-child(1) {
+		transform: translateY(7px) rotate(45deg);
+	}
+	.menu-open .menu-btn span:nth-child(2) {
+		opacity: 0;
+	}
+	.menu-open .menu-btn span:nth-child(3) {
+		transform: translateY(-7px) rotate(-45deg);
+	}
+	.navbar .links {
+		display: none;
+		position: fixed;
+		top: var(--nav-h);
+		bottom: var(--footer-h);
+		left: 0;
+		right: 0;
+		flex-direction: column;
+		justify-content: center;
+		gap: 24px;
+		overflow-y: auto;
+		background: var(--bg);
+		font-family: "Lato", sans-serif;
+		font-weight: 400;
+		text-transform: uppercase;
+	}
+	.navbar.menu-open .links {
+		display: flex;
+	}
+	.navbar .links li a {
+		font-size: 20px;
+		letter-spacing: 0.15em;
+	}
+	.navbar .theme-toggle {
+		position: static;
+		width: 30px;
+		height: 30px;
+		border: 0;
+		background: none;
+		color: #b69a65;
+	}
+	.navbar .theme-toggle svg {
+		width: 70%;
+		height: 70%;
+	}
+	html.menu-lock,
+	html.menu-lock body {
+		overflow: hidden;
+	}
+}

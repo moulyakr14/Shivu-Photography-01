@@ -52,3 +52,22 @@
 
 	media.addEventListener('change', () => { if (!saved() && DEFAULT === 'system') apply(pick()); });
 })();
+(() => {
+	const setMenu = (open) => {
+		const nav = document.querySelector(".navbar");
+		if (!nav) return;
+		nav.classList.toggle("menu-open", open);
+		document.documentElement.classList.toggle("menu-lock", open);
+		nav.querySelector(".menu-btn")?.setAttribute("aria-expanded", open);
+	};
+
+	document.addEventListener("click", (e) => {
+		if (e.target.closest(".menu-btn")) {
+			setMenu(!document.querySelector(".navbar").classList.contains("menu-open"));
+		} else if (e.target.closest(".navbar .links a")) {
+			setMenu(false);
+		}
+	});
+	document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+	matchMedia("(orientation: portrait)").addEventListener("change", () => setMenu(false));
+})();

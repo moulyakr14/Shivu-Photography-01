@@ -8,6 +8,7 @@
 		<link rel="stylesheet" href="./theme.css">
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Lato&display=swap" rel="stylesheet" />
 		<link
 			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap"
 			rel="stylesheet"
@@ -30,10 +31,25 @@
 			<div class="right">
 				<ul class="links">
 					<li><a href="./index.html">HOME</a></li>
-					<li><a href="./gallery.html">GALLERY</a></li>
-					<li><a href="./about.html">ABOUT</a></li>
-					<li><a href="./contact.html">CONTACT</a></li>
+					<li>
+						<a href="./portfolio.html">PORTFOLIO</a>
+					</li>
+					<li>
+						<a href="./journal.html">JOURNAL</a>
+					</li>
+					<li>
+						<a href="./unframed.html">UNFRAMED</a>
+					</li>
+					<li>
+						<a href="./about.html">ABOUT</a>
+					</li>
+					<li>
+						<a href="./contact.html">CONTACT</a>
+					</li>
 				</ul>
+				<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+	<span></span><span></span><span></span>
+</button>
 			</div>
 		</nav>
 
@@ -67,7 +83,23 @@
 			</a>
 		</div>
 
-		<script src="./theme.js"></script>
+		<script src="./theme.js?v=2">
+			(() => {
+		const nav = document.querySelector(".navbar");
+		const btn = nav.querySelector(".menu-btn");
+
+		const setMenu = (open) => {
+			nav.classList.toggle("menu-open", open);
+			document.documentElement.classList.toggle("menu-lock", open);
+			btn.setAttribute("aria-expanded", open);
+		};
+
+		btn.addEventListener("click", () => setMenu(!nav.classList.contains("menu-open")));
+		nav.querySelectorAll(".links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+		document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+		matchMedia("(orientation: portrait)").addEventListener("change", () => setMenu(false));
+	})();
+		</script>
 
 		<footer class="footer">
 			<p>© 2026 Shivu Photography 01</p>

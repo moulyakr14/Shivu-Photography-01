@@ -80,7 +80,7 @@ body {
 	font-weight: 400;
 	font-size: clamp(12px, 1.1vw, 17px);
 	letter-spacing: 0.08em;
-	color: #8c6d2f;
+	color: var(--muted);
 	margin-top: clamp(2px, 0.4vw, 8px);
 }
 .introduction {
@@ -94,11 +94,6 @@ body {
 	flex: 0 0 auto;
 	width: clamp(220px, 30vw, 480px);
 	height: auto;
-}
-@media (max-width: 700px) {
-	.introduction img {
-		width: min(85vw, 380px);
-	}
 }
 .mee {
 	flex: 1;
@@ -116,6 +111,39 @@ body {
 }
 .mee p + p {
 	margin-top: clamp(10px, 1.2vw, 18px);
+}
+@media (max-width: 700px) {
+	.introduction {
+		flex-direction: column;
+	}
+	.introduction img {
+		width: min(65vw, 280px);
+	}
+	.mee p,
+	.down,
+	.down p {
+		text-align: left;
+	}
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+	.introduction {
+		display: block;
+	}
+	.introduction::after {
+		content: "";
+		display: block;
+		clear: both;
+	}
+	.image {
+		float: left;
+		margin: 0 clamp(16px, 3vw, 28px) 12px 0;
+	}
+	.introduction img {
+		width: clamp(220px, 32vw, 340px);
+	}
+	.mee {
+		display: block;
+	}
 }
 .down {
 	display: block;
@@ -200,7 +228,6 @@ body {
 	-webkit-backface-visibility: hidden;
 }
 .card-front {
-	background: #212121;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -220,7 +247,6 @@ body {
 }
 .card-back {
 	transform: rotateY(180deg);
-	background: #212121;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -241,7 +267,6 @@ body {
 	font-family: "Cormorant Garamond", serif;
 	font-size: clamp(12px, 1.2vw, 17px);
 	line-height: 1.3;
-	color: #fff;
 	padding: clamp(1px, 0.25vw, 4px) 0;
 }
 .card-back li::before {
@@ -307,17 +332,16 @@ body {
 	font-weight: 500;
 	letter-spacing: 0.12em;
 	text-decoration: none;
-	color: #212121;
 	background: transparent;
-	border: 1px solid #c6a76a;
+	border: 1px solid var(--muted);
 	padding: clamp(7px, 0.8vw, 12px) clamp(14px, 1.6vw, 28px);
 	transition:
 		background-color 0.3s ease,
 		color 0.3s ease;
 }
-.contact-btn:hover {
-	background-color: #c6a76a;
-	color: #fff;
+.contact-btn a:hover {
+	background-color: var(--muted);
+	color: var(--bg);
 }
 .footer {
 	position: fixed;
@@ -337,4 +361,75 @@ body {
 	font-size: clamp(9px, 0.8vw, 12px);
 	letter-spacing: 0.1em;
 	color: #fff;
+}
+.menu-btn {
+	display: none;
+}
+@media (orientation: portrait) {
+	.menu-btn {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 5px;
+		width: 36px;
+		height: 36px;
+		padding: 6px;
+		background: none;
+		border: 0;
+		color: var(--text);
+		cursor: pointer;
+	}
+	.menu-btn span {
+		height: 2px;
+		background: currentColor;
+		transition: transform 0.3s ease, opacity 0.3s ease;
+	}
+	.menu-open .menu-btn span:nth-child(1) {
+		transform: translateY(7px) rotate(45deg);
+	}
+	.menu-open .menu-btn span:nth-child(2) {
+		opacity: 0;
+	}
+	.menu-open .menu-btn span:nth-child(3) {
+		transform: translateY(-7px) rotate(-45deg);
+	}
+	.navbar .links {
+		display: none;
+		position: fixed;
+		top: var(--nav-h);
+		bottom: var(--footer-h);
+		left: 0;
+		right: 0;
+		flex-direction: column;
+		justify-content: center;
+		gap: 24px;
+		overflow-y: auto;
+		background: var(--bg);
+		font-family: "Lato", sans-serif;
+		font-weight: 400;
+		text-transform: uppercase;
+	}
+	.navbar.menu-open .links {
+		display: flex;
+	}
+	.navbar .links li a {
+		font-size: 20px;
+		letter-spacing: 0.15em;
+	}
+	.navbar .theme-toggle {
+		position: static;
+		width: 30px;
+		height: 30px;
+		border: 0;
+		background: none;
+		color: #b69a65;
+	}
+	.navbar .theme-toggle svg {
+		width: 70%;
+		height: 70%;
+	}
+	html.menu-lock,
+	html.menu-lock body {
+		overflow: hidden;
+	}
 }

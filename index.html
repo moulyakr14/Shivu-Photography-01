@@ -4,8 +4,24 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Home</title>
-		<link rel="stylesheet" href="./home.css?v=6" />
-		<link rel="stylesheet" href="./theme.css">
+		<script>
+			(() => {
+				try {
+					const nav = performance.getEntriesByType("navigation")[0];
+					const seen = sessionStorage.getItem("introSeen");
+					if (seen && nav && nav.type !== "reload") {
+						document.documentElement.classList.add("skip-intro");
+					}
+					sessionStorage.setItem("introSeen", "yes");
+				} catch {}
+			})();
+		</script>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Lato&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="./home.css?v=11" />
+		<link rel="stylesheet" href="./theme.css" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
@@ -16,10 +32,6 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-			rel="stylesheet"
-		/>
 	</head>
 	<body>
 		<nav class="navbar">
@@ -30,10 +42,30 @@
 			<div class="right">
 				<ul class="links">
 					<li><a href="./index.html">HOME</a></li>
-					<li><a href="./gallery.html">GALLERY</a></li>
-					<li><a href="./about.html">ABOUT</a></li>
-					<li><a href="./contact.html">CONTACT</a></li>
+					<li>
+						<a href="./portfolio.html">PORTFOLIO</a>
+					</li>
+					<li>
+						<a href="./journal.html">JOURNAL</a>
+					</li>
+					<li>
+						<a href="./unframed.html">UNFRAMED</a>
+					</li>
+					<li>
+						<a href="./about.html">ABOUT</a>
+					</li>
+					<li>
+						<a href="./contact.html">CONTACT</a>
+					</li>
 				</ul>
+				<button
+					class="menu-btn"
+					type="button"
+					aria-label="Menu"
+					aria-expanded="false"
+				>
+					<span></span><span></span><span></span>
+				</button>
 			</div>
 		</nav>
 
@@ -46,23 +78,49 @@
 			</div>
 		</div>
 
+		<main class="hero">
+			<section class="hero-text">
+				<h1>Your heading</h1>
+				<p>Your paragraph text goes here.</p>
+			</section>
+			<div class="hero-image">
+				<img src="./asset/img.jpeg" alt="" />
+			</div>
+		</main>
+
 		<div class="selected-work">
 			<div class="head1">
 				<h1>The Way I See It</h1>
-				<p>Not what was there, but how it was seen</p>
+				<p>Not what was there, <span>but how it was seen</span></p>
 			</div>
 		</div>
-		<section class="seen" aria-label="Selected photographs">
-			<picture>
-				<source media="(max-aspect-ratio: 1/1)" srcset="./asset/blend-tall.jpg" />
-				<img src="./asset/blend-wide.jpg" alt="Collage of a couple's photo shoot by the sea" />
-			</picture>
-			<picture>
-				<source media="(max-aspect-ratio: 1/1)" srcset="./asset/blend2-tall.jpg" />
-				<img src="./asset/blend2-wide.jpg" alt="A love beyond time: a couple in traditional dress among stone steps, water and boulders" />
-			</picture>
-		</section>
 
+		<section class="seen" aria-label="Selected photographs">
+			<figure>
+				<img src="./asset/seen1.jpg" alt="" loading="lazy" />
+				<figcaption>Morning light</figcaption>
+			</figure>
+			<figure>
+				<img src="./asset/seen2.jpg" alt="" loading="lazy" />
+				<figcaption>Quiet corner</figcaption>
+			</figure>
+			<figure>
+				<img src="./asset/seen3.jpg" alt="" loading="lazy" />
+				<figcaption>City in motion</figcaption>
+			</figure>
+			<figure>
+				<img src="./asset/seen4.jpg" alt="" loading="lazy" />
+				<figcaption>After the rain</figcaption>
+			</figure>
+			<figure>
+				<img src="./asset/seen5.jpg" alt="" loading="lazy" />
+				<figcaption>Still water</figcaption>
+			</figure>
+			<figure>
+				<img src="./asset/seen6.jpg" alt="" loading="lazy" />
+				<figcaption>Golden hour</figcaption>
+			</figure>
+		</section>
 
 		<div class="btn-row">
 			<a href="./gallery.html" class="gallery-btn"
@@ -92,16 +150,63 @@
 					work is less about the scene itself and more about the
 					moment it made me stop.
 				</p>
-				<a href="./about.html" class="gallery-btn"
-					>KNOW MORE ABOUT THOSE EYES →</a
-				>
+				<div class="btn-row">
+					<a href="./about.html" class="gallery-btn"
+						>KNOW MORE ABOUT THOSE EYES →</a
+					>
+				</div>
 			</div>
 		</div>
 
 		<footer class="footer">
-			<p>© 2026 Shivu Photography 01</p>
+			<p>Shivu Photography 01</p>
 		</footer>
 
 		<script src="./theme.js"></script>
+
+		<script>
+			(() => {
+				const root = document.documentElement;
+				if (root.classList.contains("skip-intro")) return;
+
+				const hero = document.querySelector(".hero");
+				history.scrollRestoration = "manual";
+				window.scrollTo(0, 0);
+				root.classList.add("intro-lock");
+
+				hero.addEventListener("animationend", (event) => {
+					if (event.target === hero)
+						root.classList.remove("intro-lock");
+				});
+			})();
+			(() => {
+				const nav = document.querySelector(".navbar");
+				const btn = nav.querySelector(".menu-btn");
+
+				const setMenu = (open) => {
+					nav.classList.toggle("menu-open", open);
+					document.documentElement.classList.toggle(
+						"menu-lock",
+						open,
+					);
+					btn.setAttribute("aria-expanded", open);
+				};
+
+				btn.addEventListener("click", () =>
+					setMenu(!nav.classList.contains("menu-open")),
+				);
+				nav.querySelectorAll(".links a").forEach((a) =>
+					a.addEventListener("click", () => setMenu(false)),
+				);
+				document.addEventListener(
+					"keydown",
+					(e) => e.key === "Escape" && setMenu(false),
+				);
+				matchMedia("(orientation: portrait)").addEventListener(
+					"change",
+					() => setMenu(false),
+				);
+			})();
+		</script>
 	</body>
-</html> 
+</html>
